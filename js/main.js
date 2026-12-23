@@ -12,18 +12,6 @@ document.querySelector('#save').addEventListener('click',()=>{
  const a=document.createElement('a');a.href=url;a.download='Мико-47 — памятка.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
 });
 document.querySelector('#menu').addEventListener('click',()=>document.querySelector('#menu').hidePopover());
-function fitQuestions(){
- const ctx=document.createElement('canvas').getContext('2d');
- for(const summary of document.querySelectorAll('summary')){
-  const label=summary.querySelector('.qtext'),style=getComputedStyle(summary);
-  ctx.font='100px '+style.fontFamily;
-  const space=summary.clientWidth-summary.querySelector('.qno').offsetWidth-parseFloat(style.columnGap)-3;
-  label.style.fontSize=Math.min(parseFloat(style.fontSize),100*space/ctx.measureText(label.textContent).width)+'px';
- }
-}
-new ResizeObserver(fitQuestions).observe(document.querySelector('main'));
-document.fonts.ready.then(fitQuestions);
-
 const sample = document.querySelector('#tech .photo');
 const lens = sample.querySelector('.loupe');
 const sampleImage = sample.querySelector('img');
